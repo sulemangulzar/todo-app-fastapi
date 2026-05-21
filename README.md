@@ -1,10 +1,10 @@
-# ✅ Todo API
+# Todo API
 
 A clean, production-ready REST API for managing todos, built with **FastAPI** and **SQLModel**.
 
 ---
 
-## ✨ Features
+## Features
 
 - **Full CRUD** — Create, Read, Update, and Delete todos
 - **PUT & PATCH** — Full replacement and partial update support
@@ -18,7 +18,7 @@ A clean, production-ready REST API for managing todos, built with **FastAPI** an
 
 ---
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 | Layer       | Technology                          |
 |-------------|-------------------------------------|
@@ -33,7 +33,7 @@ A clean, production-ready REST API for managing todos, built with **FastAPI** an
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 todo-api/
@@ -62,7 +62,7 @@ todo-api/
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -103,7 +103,7 @@ The API will be available at **http://localhost:8000**
 
 ---
 
-## 📖 API Reference
+## API Reference
 
 Base URL: `http://localhost:8000/api/v1`
 
@@ -170,7 +170,7 @@ Content-Type: application/json
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 ```bash
 # Install dev dependencies
@@ -190,7 +190,7 @@ Tests use an **in-memory SQLite database** — no external setup required. Each 
 
 ---
 
-## ⚙️ Environment Variables
+## Environment Variables
 
 | Variable       | Default                  | Description                            |
 |----------------|--------------------------|----------------------------------------|
@@ -200,15 +200,3 @@ To use PostgreSQL:
 ```env
 DATABASE_URL=postgresql://user:password@localhost:5432/todo_db
 ```
-
----
-
-## 🐛 Known Issues Fixed
-
-| Bug | Where | Fix |
-|-----|-------|-----|
-| `Field(le=100)` on a string field | `models/todo.py` | Changed to `Field(max_length=100)` — `le` is a numeric constraint |
-| `unicorn` typo in dependencies | `pyproject.toml` | Removed (was the unrelated CPU emulator package) |
-| `update_todo` mixed `update_data`/`todo` references | `routers/todos.py` | Cleaned up to use `todo` consistently |
-| Delete returned a JSON body | `routers/todos.py` | Now returns `204 No Content` with no body |
-| Static file / frontend serving in API | `main.py` | Removed — API is backend-only |
